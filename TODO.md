@@ -1,40 +1,44 @@
 # EWLA — TODO
 
-> Last updated: 2026-02-23
-> By: Claude Code Opus
-> What changed: Tasks 1-4 complete. Codex handoff.
-> Next action: Task 5 — SmartSearch provider (TDD)
+> Last updated: 2026-02-22
+> By: Codex (GPT-5)
+> What changed: Tasks 5-16 completed and committed.
+> Next action: Validate Windows runtime behavior and confirm CI run on GitHub.
 
 ## Next Action
 
-Implement Task 5 (SmartSearch provider) from `docs/plans/2026-02-23-ewla-milestone0-plan.md`.
+Run Windows-specific verification:
+- Build `EWLA.sln` on Windows
+- Execute manual smoke tests for hotkey/overlay/OCR/popup
+- Confirm `.github/workflows/ci.yml` passes on `windows-latest`
 
-## Remaining Tasks (in order)
+## Remaining Work
 
-- [ ] **Task 5:** SmartSearch provider — TDD (query rewriting, OCR cleanup, truncation)
-- [ ] **Task 6:** Action Router — TDD (route Error→ErrorWhisperer, Search→SmartSearch)
-- [ ] **Task 7:** Config system — TDD (AppConfig + ConfigService with JSON persistence)
-- [ ] **Task 8:** Platform: global hotkey service (Win32 RegisterHotKey P/Invoke)
-- [ ] **Task 9:** Platform: screen capture (Win32 BitBlt → PNG bytes)
-- [ ] **Task 10:** Platform: Windows OCR engine (Windows.Media.Ocr adapter)
-- [ ] **Task 11:** App: tray host + lifecycle (tray icon, DI wiring, hotkey setup)
-- [ ] **Task 12:** App: snip overlay window (transparent topmost, drag-to-select, ESC)
-- [ ] **Task 13:** App: result popup (title, body, expand-detail, Copy/Search/Dismiss)
-- [ ] **Task 14:** CI: GitHub Actions workflow (windows-latest, restore/format/build/test)
-- [ ] **Task 15:** Spine files — final update
-- [ ] **Task 16:** Final verify + update spine files
+- [ ] Manual Windows smoke tests
+- [ ] CI run confirmation (GitHub Actions)
 
 ## Completed
 
-- [x] **Task 1:** Repo scaffolding (solution, 5 projects, NuGet, editorconfig)
-- [x] **Task 2:** Core interfaces and models (10 files, 0 warnings)
-- [x] **Task 3:** Classifier — TDD (14 tests, 7 rules including MSVC/generic/stack-trace)
-- [x] **Task 4:** ErrorWhisperer — TDD (10 tests, 5 MSVC codes + generic fallback)
+- [x] Task 1: Repo scaffolding (solution, 5 projects, NuGet, editorconfig)
+- [x] Task 2: Core interfaces and models
+- [x] Task 3: Classifier — TDD
+- [x] Task 4: ErrorWhisperer — TDD
+- [x] Task 5: SmartSearch provider — TDD
+- [x] Task 6: Action Router — TDD
+- [x] Task 7: Config system — TDD
+- [x] Task 8: Platform: global hotkey service
+- [x] Task 9: Platform: screen capture
+- [x] Task 10: Platform: Windows OCR engine
+- [x] Task 11: App: tray host + lifecycle
+- [x] Task 12: App: snip overlay window
+- [x] Task 13: App: result popup
+- [x] Task 14: CI workflow
+- [x] Task 15: Spine files update
+- [x] Task 16: Final Linux verification
 
-## Notes for Codex
+## Verification Snapshot
 
-- Tasks 5-7 are TDD — write tests first, then implement, verify all pass
-- Tasks 8-10 are Windows-only platform code — won't build on Linux, write the .cs files
-- Tasks 11-13 are WPF UI code — won't build on Linux, write .xaml + .xaml.cs files
-- Full task details with complete code are in `docs/plans/2026-02-23-ewla-milestone0-plan.md`
-- The record is `TextClassification` (NOT `Classification`) — namespace collision fix
+```text
+Builds: Ewla.Core / Ewla.Providers / Ewla.Tests -> succeeded (0 warnings, 0 errors)
+Tests: Ewla.Tests -> Passed: 35, Failed: 0
+```
